@@ -114,11 +114,11 @@ const buildList = (data, num) => {
 
 
         let shareHref = encodeURIComponent(`https://aaronrs2002.github.io/task-master/?details=${data[i].details}&finished=${data[i].finished}&startDate=${data[i].startDate}&task=Adding Ticket:${data[i].task}&taskStatus=${tempStatus}&`);
-        console.log("testLink: " + testLink);
+
         emailTicket = `email@Here.com?subject=${encodeURIComponent("Adding Ticket: " + data[i].task)}&body=${shareHref}`;
         let shareBt = `<a href="mailto:${emailTicket}" target="_blank" class="btn btn-info py-2" ><i class="far fa-share-square"></i> Share Ticket</a>`
 
-
+        console.log("shareBt: " + shareBt);
 
 
         groceryListHTML = groceryListHTML + "<li onClick='editList(" + i + ")' class='d-flex list-group-item pointer list-group-item-" + colorCode
