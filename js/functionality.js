@@ -113,9 +113,9 @@ const buildList = (data, num) => {
         }
 
 
-        let shareHref = `https://aaronrs2002.github.io/task-master/?details=${data[i].details}&finished=${data[i].finished}&startDate=${data[i].startDate}&task=${data[i].task}&taskStatus=${tempStatus}&`;
+        let shareHref = encodeURIComponent(`https://aaronrs2002.github.io/task-master/?details=${data[i].details}&finished=${data[i].finished}&startDate=${data[i].startDate}&task=Adding Ticket:${data[i].task}&taskStatus=${tempStatus}&`);
         console.log("testLink: " + testLink);
-        emailTicket = encodeURIComponent(`email@Here.com?subject=${"Adding Ticket: " + data[i].task}&body=${shareHref}`);
+        emailTicket = `email@Here.com?subject=${encodeURIComponent("Adding Ticket: " + data[i].task)}&body=${shareHref}`;
         let shareBt = `<a href="mailto:${emailTicket}" target="_blank" class="btn btn-info py-2" ><i class="far fa-share-square"></i> Share Ticket</a>`
 
 
@@ -124,7 +124,7 @@ const buildList = (data, num) => {
         groceryListHTML = groceryListHTML + "<li onClick='editList(" + i + ")' class='d-flex list-group-item pointer list-group-item-" + colorCode
             + "' data-finished='" + data[i].finished + "'  data-num='" + i + "' data-name='" + data[i].task + "' ><div class='flex-row'><div class='d-flex flex-row mb-3'> <div class='p-2'><button title='Deletes records of this task in all modules.' class='btn btn-danger btn-sm' onClick='deleteTask(" + i + ")'><i  class='far fa-trash-alt'></i></button></div><div class='p-2'><label>" + data[i].task + "</label></div><div class='p-2'><span class='badge bg bg-" + urgencyColor + "'>" +
             LenghtOfTime(data[i].details.substring(data[i].details.indexOf(":") + 1)) + " Days until time is up.</span><span class='badge bg bg-" + data[i].details.substring(0, data[i].details.indexOf(":"))
-            + "'>" + data[i].details.substring(data[i].details.indexOf(":") + 1) + " STATUS: " + tempStatus.toUpperCase() + "</span></div></div><div class='hide d-flex flex-row mb-3' data-details='" + i + "' ><div><h5>Task Status: " + tempStatus + "</h5><p>" + tempDetails + "</p><div>" + shareBt + "</div></div></div></li>";
+            + "'>" + data[i].details.substring(data[i].details.indexOf(":") + 1) + " STATUS: " + tempStatus.toUpperCase() + "</span></div></div><div class='hide d-flex flex-row mb-3' data-details='" + i + "' ><div><h5>Task Status: " + tempStatus + "</h5><p>" + tempDetails + "</p><div>" + shareBt + "</div></div></li>";
     }
     document.getElementById("groceryListTarget").innerHTML = groceryListHTML;
     [].forEach.call(document.querySelectorAll("[data-details]"), (e) => {
