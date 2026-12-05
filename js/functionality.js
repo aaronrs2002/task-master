@@ -111,11 +111,15 @@ const buildList = (data, num) => {
         if (LenghtOfTime(data[i].details.substring(data[i].details.indexOf(":") + 1)) < 0) {
             urgencyColor = "danger";
         }
-
+        let whatIsTheURL = window.location;
+        let targetEmail = "default@email.com";
+        if (whatIsTheURL.toString().indexOf("3000") !== -1) {
+            targetEmail = "YOUR@EMAIL.COM";
+        }
 
         let shareHref = `https://aaronrs2002.github.io/task-master/?details=${data[i].details.toString()}&finished=${data[i].finished}&startDate=${data[i].startDate}&task=${data[i].task.toString()}&taskStatus=${tempStatus}&`;
 
-        emailTicket = encodeURIComponent(`email@Here.com?subject=${"Adding Ticket:  " + data[i].task}&body=${shareHref})`);
+        emailTicket = encodeURI(`${targetEmail}?subject=${"Adding Ticket:  " + data[i].task}&body=${shareHref})`);
         let shareBt = `<a href="mailto:${emailTicket}" target="_blank" class="btn btn-info py-2" ><i class="far fa-share-square"></i> Share Ticket</a>`
 
         console.log("shareBt: " + shareBt);
