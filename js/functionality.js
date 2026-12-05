@@ -113,7 +113,7 @@ const buildList = (data, num) => {
         }
 
 
-        let shareHref = encodeURIComponent(`https://aaronrs2002.github.io/task-master/?details=${data[i].details}&finished=${data[i].finished}&startDate=${data[i].startDate}&task=Adding Ticket:${data[i].task}&taskStatus=${tempStatus}&`);
+        let shareHref = encodeURIComponent(`https://aaronrs2002.github.io/task-master/?details=${data[i].details}&finished=${data[i].finished}&startDate=${data[i].startDate}&task=${data[i].task}&taskStatus=${tempStatus}&`);
 
         emailTicket = `email@Here.com?subject=Adding%20Ticket%3A%20${encodeURIComponent(data[i].task)}&body=${shareHref}`;
         let shareBt = `<a href="mailto:${emailTicket}" target="_blank" class="btn btn-info py-2" ><i class="far fa-share-square"></i> Share Ticket</a>`
