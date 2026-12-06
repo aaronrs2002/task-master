@@ -99,6 +99,7 @@ const buildList = (data, num) => {
 
         } else {
             tempStatus = data[i].taskStatus;
+            console.log("tempStatus: " + tempStatus);
         }
         let colorCode = "danger";
         if (data[i].finished) {
@@ -111,16 +112,20 @@ const buildList = (data, num) => {
         if (LenghtOfTime(data[i].details.substring(data[i].details.indexOf(":") + 1)) < 0) {
             urgencyColor = "danger";
         }
+
+
         let whatIsTheURL = window.location;
         let targetEmail = "default@email.com";
+
         if (whatIsTheURL.toString().indexOf("3000") !== -1) {
-            targetEmail = "YOUR@EMAIL.COM";
+            targetEmail = "aaronrs2002@yahoo.com";
         }
 
-        let shareHref = `https://aaronrs2002.github.io/task-master/?details=${data[i].details.toString()}&finished=${data[i].finished}&startDate=${data[i].startDate}&task=${data[i].task.toString()}&taskStatus=${tempStatus}&`;
+        let shareHref = `https://aaronrs2002.github.io/task-master/?details=${encodeURIComponent(data[i].details)}&finished=${encodeURIComponent(data[i].finished)}&startDate=${encodeURIComponent(data[i].startDate)}&task=${encodeURIComponent(data[i].task)}&taskStatus=${encodeURIComponent(tempStatus)}&`;
 
-        emailTicket = encodeURI(`${targetEmail}?subject=${"Adding Ticket:  " + data[i].task}&body=${shareHref})`);
-        let shareBt = `<a href="mailto:${emailTicket}" target="_blank" class="btn btn-info py-2" ><i class="far fa-share-square"></i> Share Ticket</a>`
+        emailTicket = `${targetEmail}?subject=${encodeURIComponent("Adding Ticket: " + data[i].task)}&body=${encodeURIComponent(shareHref)}`;
+
+        let shareBt = `<a href="mailto:${emailTicket}" target="_blank" class="btn btn-info py-2"><i class="far fa-share-square"></i> Share Ticket</a>`;
 
         console.log("shareBt: " + shareBt);
 
