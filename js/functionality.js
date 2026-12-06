@@ -81,7 +81,9 @@ const buildList = (data, num) => {
     let tempData = [];
     let tempDetails = "No Details";
     let tempStatus = "open";
+    // console.log("JSON.stringify(taskList[0]): " + JSON.stringify(taskList[0][0].details));
     for (let i = 0; i < taskList.length; i++) {
+
         let endStamp = taskList[i].details.substring(taskList[i].details.indexOf(":") + 7, taskList[i].details.indexOf(":") + 11) + "-" +
             taskList[i].details.substring(taskList[i].details.indexOf(":") + 1, taskList[i].details.indexOf(":") + 3) + "-" +
             taskList[i].details.substring(taskList[i].details.indexOf(":") + 4, taskList[i].details.indexOf(":") + 6);
@@ -350,9 +352,9 @@ function updateCustom() {
     let startDateStr = document.querySelector("[name=startYear]").value + "-" + document.querySelector("[name=startMonth]").value + "-" + document.querySelector("[name=startDay]").value;
 
     if (localStorage.getItem("taskList")) {
-        if (Array.isArray(taskList)) {
-            taskList.push(JSON.parse(localStorage.getItem("taskList")));
-        }
+        //if (Array.isArray(taskList)) {
+        taskList = JSON.parse(localStorage.getItem("taskList"));
+        //}
     }
 
 
