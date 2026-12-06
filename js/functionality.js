@@ -348,13 +348,11 @@ function updateCustom() {
     let whichIndex = document.getElementById("localList").value;
     update = CRUD;
     let startDateStr = document.querySelector("[name=startYear]").value + "-" + document.querySelector("[name=startMonth]").value + "-" + document.querySelector("[name=startDay]").value;
-    if (localStorage.getItem("taskList")) {
-        if (isIterable(taskList)) {
 
-        } else {
+    if (localStorage.getItem("taskList")) {
+        if (Array.isArray(taskList)) {
             taskList.push(JSON.parse(localStorage.getItem("taskList")));
         }
-
     }
 
 
