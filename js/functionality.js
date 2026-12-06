@@ -1150,12 +1150,23 @@ try {
 
 const runTimeline = () => {
     let colorList = ["#008FFB", "#775DD0", "#FEB019", "#FF4560", "#50E2F2", "#262118"];
-    let tempTaskList = [];
+    let tempTaskList = [{
+        "task": "example task", "taskStatus": "open", "taskDetails": "This task is generated because there are no tasks built yet. This is an example to help new users guide their way to success with the Task-Master. Select \"Build your own task list\" and add a new task to automatically delete this example.",
+        "details": "info:" + TodayFormatStamp().substring(0, 2) + "/28/" + TodayFormatStamp().substring(6, 10), "finished": false, "startDate": timeStamp()
+    }];;
+
+
+
+
     console.log("localStorage.getItem('taskList'): " + localStorage.getItem("taskList"));
     if (localStorage.getItem("taskList")) {
 
-        tempTaskList.push(JSON.parse(localStorage.getItem("taskList")));
+        tempTaskList = JSON.parse(localStorage.getItem("taskList"));
         console.log("JSON.stringify(tempTaskList): " + JSON.stringify(tempTaskList));
+    }
+    if (localStorage.getItem("taskList") === "[]") {
+        localStorage.removeItem("taskList")
+
     }
 
     document.querySelector("#chart").innerHTML = "<div class='loader'></div>";
@@ -1191,8 +1202,7 @@ const runTimeline = () => {
                 console.log("There was no start date: " + error);
             }
 
-
-
+            console.log("JSON.stringify(tempTaskList[i]: " + JSON.stringify(tempTaskList[i]));
             let tempEndYr = tempTaskList[i].details.substring(tempTaskList[i].details.length - 4, tempTaskList[i].details.length);
             let tempEndDy = tempTaskList[i].details.substring(tempTaskList[i].details.indexOf(":") + 4, tempTaskList[i].details.indexOf(":") + 6);
             let tempEndMo = tempTaskList[i].details.substring(tempTaskList[i].details.indexOf(":") + 1, tempTaskList[i].details.indexOf(":") + 3);
