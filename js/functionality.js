@@ -118,7 +118,7 @@ const buildList = (data, num) => {
         let targetEmail = "default@email.com";
 
         if (whatIsTheURL.toString().indexOf("3000") !== -1) {
-            targetEmail = "aaronrs2002@yahoo.com";
+            targetEmail = "your@emailcom";
         }
 
         let shareHref = `https://aaronrs2002.github.io/task-master/?details=${encodeURIComponent(data[i].details)}&finished=${encodeURIComponent(data[i].finished)}&startDate=${encodeURIComponent(data[i].startDate)}&task=${encodeURIComponent(data[i].task)}&taskStatus=${encodeURIComponent(tempStatus)}&`;
