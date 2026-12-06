@@ -90,10 +90,16 @@ const buildList = (data, num) => {
     let groceryListHTML = "";
     for (let i = 0; i < data.length; i++) {
 
+        if (data[i].details === undefined) {
+
+        } else {
+            details = data[i].details;
+        }
+
         if (data[i].taskDetails === undefined) {
 
         } else {
-            tempDetails = data[i].taskDetails;
+            tempTaskDetails = data[i].taskDetails;
         }
         if (data[i].taskStatus === undefined) {
 
@@ -121,7 +127,13 @@ const buildList = (data, num) => {
             targetEmail = "your@emailcom";
         }
 
-        let shareHref = `https://aaronrs2002.github.io/task-master/?details=${encodeURIComponent(data[i].details)}&finished=${encodeURIComponent(data[i].finished)}&startDate=${encodeURIComponent(data[i].startDate)}&task=${encodeURIComponent(data[i].task)}&taskStatus=${encodeURIComponent(tempStatus)}&`;
+        let appurl = "https://aaronrs2002.github.io/task-master/";
+
+
+        if (whatIsTheURL.toString().indexOf(":3000") !== -1) {
+            appurl = "http://192.168.0.88:3000/";
+        }
+        let shareHref = `${appurl}?details=${encodeURIComponent(data[i].details)}&taskDetails=${encodeURIComponent(data[i].taskDetails)}&finished=${encodeURIComponent(data[i].finished)}&startDate=${encodeURIComponent(data[i].startDate)}&task=${encodeURIComponent(data[i].task)}&taskStatus=${encodeURIComponent(tempStatus)}&`;
 
         emailTicket = `${targetEmail}?subject=${encodeURIComponent("Adding Ticket: " + data[i].task)}&body=${encodeURIComponent(shareHref)}`;
 
@@ -337,7 +349,12 @@ function updateCustom() {
     update = CRUD;
     let startDateStr = document.querySelector("[name=startYear]").value + "-" + document.querySelector("[name=startMonth]").value + "-" + document.querySelector("[name=startDay]").value;
     if (localStorage.getItem("taskList")) {
-        taskList = JSON.parse(localStorage.getItem("taskList"));
+        if (isIterable(taskList)) {
+
+        } else {
+            taskList.push(JSON.parse(localStorage.getItem("taskList")));
+        }
+
     }
 
 
@@ -1126,3 +1143,86 @@ try {
 } catch (error) {
     console.log("No items yet: " + error);
 }
+
+
+
+
+
+const runTimeline = () => {
+    let colorList = ["#008FFB", "#775DD0", "#FEB019", "#FF4560", "#50E2F2", "#262118"];
+    let tempTaskList = [];
+    console.log("localStorage.getItem('taskList'): " + localStorage.getItem("taskList"));
+    if (localStorage.getItem("taskList")) {
+
+        tempTaskList.push(JSON.parse(localStorage.getItem("taskList")));
+        console.log("JSON.stringify(tempTaskList): " + JSON.stringify(tempTaskList));
+    }
+
+    document.querySelector("#chart").innerHTML = "<div class='loader'></div>";
+
+    let removeExample = [];
+    if (tempTaskList[0].task !== "example task") {
+        options.series[0].data = [];
+        document.querySelector("#chart").innerHTML = "";
+        /* for (let i = 0; i < tempTaskList.length.length; i++) {
+            if (tempTaskList[0].task !== "example task") {
+                removeExample.push(tempTaskList[i])
+            }
+
+        }
+        tempTaskList = removeExample;
+        console.log("tempTaskList[0].task " + tempTaskList[0].task + " - was weeded out");*/
+
+    }
+
+
+    let tempNames = [];
+
+    for (let i = 0; i < tempTaskList.length; i++) {
+        if (tempNames.indexOf(tempTaskList[i].task) === -1) {
+
+
+            let tempStartDate = timeStamp();
+            try {
+                if (tempTaskList[i].startDate) {
+                    tempStartDate = tempTaskList[i].startDate;
+                }
+            } catch (error) {
+                console.log("There was no start date: " + error);
+            }
+
+
+
+            let tempEndYr = tempTaskList[i].details.substring(tempTaskList[i].details.length - 4, tempTaskList[i].details.length);
+            let tempEndDy = tempTaskList[i].details.substring(tempTaskList[i].details.indexOf(":") + 4, tempTaskList[i].details.indexOf(":") + 6);
+            let tempEndMo = tempTaskList[i].details.substring(tempTaskList[i].details.indexOf(":") + 1, tempTaskList[i].details.indexOf(":") + 3);
+            let tempEndStr = tempEndYr + "-" + tempEndMo + "-" + tempEndDy;
+            options.series[0].data = [...options.series[0].data, {//'2019-03-12'
+                x: tempTaskList[i].task, y: [new Date(tempStartDate).getTime(),
+                new Date(tempEndStr).getTime()],
+                fillColor: colorList[Math.floor(Math.random() * colorList.length)]
+            }];
+            document.querySelector("#chart").innerHTML = "";
+
+            var chart = new ApexCharts(document.querySelector("#chart"), options);
+            chart.render();
+            tempNames.push(tempTaskList[i].task);
+
+
+
+
+        }
+
+
+
+    }
+    return false;
+
+
+}
+
+
+
+
+runTimeline();
+
