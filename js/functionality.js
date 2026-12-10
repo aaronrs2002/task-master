@@ -229,7 +229,7 @@ function toggleEdit(hideShow) {
 
 
 function loadList(data) {
-    let customListHTML = "<option>Select Word</option>";
+    let customListHTML = "<option>Select Ticket</option>";
     document.getElementById("localList").innerHTML = "";
     let listCk = [];
     let temptaskList = data;
