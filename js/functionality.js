@@ -397,7 +397,7 @@ function updateCustom() {
             let editWord = document.querySelector("input[name='updateWord']").value.toLowerCase();
 
 
-            /*START UPDATE TIMECLOCK NAMES*/
+            /*START UPDATE TIMECLOCK NAMES
             let initialWord = document.getElementById("localList").value;
             let keyListArr = [];
             for (let i = 0; i < localStorage.length; i++) {
@@ -418,7 +418,7 @@ function updateCustom() {
 
             }
 
-            /* END TIMECLOCK NAMES*/
+             END TIMECLOCK NAMES*/
 
 
 
