@@ -125,10 +125,10 @@ const buildList = (data, num) => {
 
 
         let whatIsTheURL = window.location;
-        let targetEmail = "default@email.com";
+        let targetEmail = "TYPE AN EMAIL HERE.";
 
         if (whatIsTheURL.toString().indexOf("3000") !== -1) {
-            targetEmail = "your@emailcom";
+            targetEmail = "";
         }
 
         let appurl = "https://aaronrs2002.github.io/task-master/";
