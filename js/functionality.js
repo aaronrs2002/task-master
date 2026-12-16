@@ -125,7 +125,7 @@ const buildList = (data, num) => {
 
 
         let whatIsTheURL = window.location;
-        let targetEmail = "TYPE AN EMAIL HERE.";
+        let targetEmail = "";
 
         if (whatIsTheURL.toString().indexOf("3000") !== -1) {
             targetEmail = "";
