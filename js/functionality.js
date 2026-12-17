@@ -78,79 +78,51 @@ const selectWord = () => {
 
 const buildList = (data, num) => {
     taskList = data;
-    let tempData = [];
-    let taskDetails = "No Details";
-    let tempStatus = "open";
-    // console.log("JSON.stringify(taskList[0]): " + JSON.stringify(taskList[0][0].details));
+
+
+
+    let groceryListHTML = "";
+
     for (let i = 0; i < taskList.length; i++) {
 
-        let endStamp = taskList[i].details.substring(taskList[i].details.indexOf(":") + 7, taskList[i].details.indexOf(":") + 11) + "-" +
-            taskList[i].details.substring(taskList[i].details.indexOf(":") + 1, taskList[i].details.indexOf(":") + 3) + "-" +
-            taskList[i].details.substring(taskList[i].details.indexOf(":") + 4, taskList[i].details.indexOf(":") + 6);
-        tempData.push({ title: taskList[i].title, start: taskList[i].startDate, end: endStamp });
-    }
-    let groceryListHTML = "";
-    for (let i = 0; i < data.length; i++) {
+        let colorCode = taskList[i].finished ? "success" : "danger";
+        let tempStatus = taskList[i].taskStatus || "open";
+        let details = taskList[i].details || "warning:12/31/2026";
+        let taskDetails = taskList[i].taskDetails || "No Task Details";
 
-        if (data[i].details === undefined) {
-
-        } else {
-            details = data[i].details;
-        }
-
-        if (data[i].taskDetails === undefined) {
-
-        } else {
-            taskDetails = data[i].taskDetails;
-
-
-        }
-        if (data[i].taskStatus === undefined) {
-
-        } else {
-            tempStatus = data[i].taskStatus;
-            console.log("tempStatus: " + tempStatus);
-        }
-        let colorCode = "danger";
-        if (data[i].finished) {
-            colorCode = "success";
-        }
         let urgencyColor = "info";
-        if (LenghtOfTime(data[i].details.substring(data[i].details.indexOf(":") + 1)) < 2) {
-            urgencyColor = "warning";
-        }
-        if (LenghtOfTime(data[i].details.substring(data[i].details.indexOf(":") + 1)) < 0) {
-            urgencyColor = "danger";
-        }
+        if (details.indexOf(":") !== -1) {
 
+
+            if (LenghtOfTime(details.substring(details.indexOf(":") + 1)) < 2) {
+                urgencyColor = "warning";
+            }
+            if (LenghtOfTime(details.substring(details.indexOf(":") + 1)) < 0) {
+                urgencyColor = "danger";
+            }
+
+        } else {
+            globalAlert("alert-danger", "there seem to be a missing required \"colon\" in your details.");
+            return false;
+        }
 
         let whatIsTheURL = window.location;
         let targetEmail = "";
-
-        if (whatIsTheURL.toString().indexOf("3000") !== -1) {
-            targetEmail = "";
-        }
-
         let appurl = "https://aaronrs2002.github.io/task-master/";
 
 
         if (whatIsTheURL.toString().indexOf(":3000") !== -1) {
             appurl = "http://192.168.0.88:3000/";
         }
-        let shareHref = `${appurl}?details=${encodeURIComponent(data[i].details)}&taskDetails=${encodeURIComponent(data[i].taskDetails)}&finished=${encodeURIComponent(data[i].finished)}&startDate=${encodeURIComponent(data[i].startDate)}&task=${encodeURIComponent(data[i].task)}&taskStatus=${encodeURIComponent(tempStatus)}&`;
+        let shareHref = `${appurl}?details=${encodeURIComponent(details)}&taskDetails=${encodeURIComponent(taskList[i].taskDetails)}&finished=${encodeURIComponent(taskList[i].finished)}&startDate=${encodeURIComponent(taskList[i].startDate)}&task=${encodeURIComponent(taskList[i].task)}&taskStatus=${encodeURIComponent(tempStatus)}&`;
 
-        emailTicket = `${targetEmail}?subject=${encodeURIComponent("Adding Ticket: " + data[i].task)}&body=${encodeURIComponent(shareHref)}`;
+        emailTicket = `${targetEmail}?subject=${encodeURIComponent("Adding Ticket: " + taskList[i].task)}&body=${encodeURIComponent(shareHref)}`;
 
         let shareBt = `<a href="mailto:${emailTicket}" target="_blank" class="btn btn-info py-2"><i class="far fa-share-square"></i> Share Ticket</a>`;
 
         console.log("shareBt: " + shareBt);
 
-
-        /*  groceryListHTML = groceryListHTML + "<li onClick='editList(" + i + ")' class='d-flex list-group-item pointer list-group-item-" + colorCode
-              + "' data-finished='" + data[i].finished + "'  data-num='" + i + "' data-name='" + data[i].task + "' id='ticket-" + i + "'><div class='row'> <div class='p-2 col-md-10'><ul class='list-unstyled'><li class='p-2'> <button title='Deletes records of this task in all modules.' class='btn btn-danger btn-sm' onClick='deleteTask(" + i + ")'><i  class='far fa-trash-alt'></i></button> <label> Ticket Title: " + data[i].task + "</label></li><li class='p-2'><span class='badge bg bg-" + urgencyColor + "'>" +
-              LenghtOfTime(data[i].details.substring(data[i].details.indexOf(":") + 1)) + " Days until time is up.</span></li><li><span class='badge bg bg-" + data[i].details.substring(0, data[i].details.indexOf(":"))
-              + "'>" + data[i].details.substring(data[i].details.indexOf(":") + 1) + " STATUS: " + tempStatus.toUpperCase() + "</span></li></ul></div><div class='col-md-12' data-details='" + i + "' ><ul class='list-unstyled'><li><h5>Task Status: " + tempStatus + "</h5></li><li><label>Ticket Details: </label><p>" + taskDetails + "</p></li><li>" + shareBt + "<div><i>If you want to share the budget, events and profiles select \"Build your own task list\". Then select  \"Download\" inside the \"Editing Panel\". </i></div></li></ul></div></div></li>";*/
-        groceryListHTML += `<li onClick='editList(${i})' class='list-group-item pointer list-group-item-${colorCode}' data-finished='${data[i].finished}'  data-num='${i}' data-name='${data[i].task}' id='ticket-${i}'><div class='row'> <div class='p-2 col-md-3'> <button title='Deletes records of this task in all modules.' class='btn btn-danger btn-sm' onClick='deleteTask(${i})'><i  class='far fa-trash-alt'></i></button> <label> Ticket Title: ${data[i].task}</label></div><div class='p-2 col-md-3'><span class='badge bg bg-${urgencyColor}'>${LenghtOfTime(data[i].details.substring(data[i].details.indexOf(":") + 1))} Days until time is up.</span></div><div class='p-2 col-md-3'><span class='badge bg bg-${data[i].details.substring(0, data[i].details.indexOf(":"))}'>${data[i].details.substring(data[i].details.indexOf(":") + 1)} STATUS: ${tempStatus.toUpperCase()}</span></div><div  class='p-2 col-md-3'><h5>Task Status: ${tempStatus}</h5></div></div><div class='col-md-12' data-details='${i}' ><ul class='list-unstyled'><li><hr/><label>Ticket Details: </label><p>${taskDetails}</p></li><li>${shareBt}<div><i>If you want to share the budget, events and profiles select \"Build your own task list\". Then select  \"Download\" inside the \"Editing Panel\". </i></div></li></ul></div></div></li>`;
+        groceryListHTML += `<li onClick='editList(${i})' class='list-group-item pointer list-group-item-${colorCode}' data-finished='${taskList[i].finished}'  data-num='${i}' data-name='${taskList[i].task}' id='ticket-${i}'><div class='row'> <div class='p-2 col-md-3'> <button title='Deletes records of this task in all modules.' class='btn btn-danger btn-sm' onClick='deleteTask(${i})'><i  class='far fa-trash-alt'></i></button> <label> Ticket Title: ${taskList[i].task}</label></div><div class='p-2 col-md-3'><span class='badge bg bg-${urgencyColor}'>${LenghtOfTime(details.substring(details.indexOf(":") + 1))} Days until time is up.</span></div><div class='p-2 col-md-3'><span class='badge bg bg-${details.substring(0, details.indexOf(":"))}'>${details.substring(details.indexOf(":") + 1)} STATUS: ${tempStatus.toUpperCase()}</span></div><div  class='p-2 col-md-3'><h5>Task Status: ${tempStatus}</h5></div></div><div class='col-md-12' data-details='${i}' ><ul class='list-unstyled'><li><hr/><label>Ticket Details: </label><p>${taskDetails}</p></li><li>${shareBt}<div><i>If you want to share the budget, events and profiles select \"Build your own task list\". Then select  \"Download\" inside the \"Editing Panel\". </i></div></li></ul></div></div></li>`;
 
     }
     document.getElementById("groceryListTarget").innerHTML = groceryListHTML;
@@ -165,8 +137,8 @@ const buildList = (data, num) => {
         console.log("Nothing selected yet: " + error);
     }
 
-
 }
+
 
 const filterList = () => {
     let searchFor = document.querySelector("[name='filter']").value.toLowerCase();
@@ -405,21 +377,21 @@ function updateCustom() {
             for (let i = 0; i < localStorage.length; i++) {
                 const key = localStorage.key(i);
                 keyListArr.push(key);
-
+ 
             }
-
+ 
             for (let i = 0; i < keyListArr.length; i++) {
-
+ 
                 if (keyListArr[i].indexOf(taskList[initialWord].task) !== -1) {
-
+ 
                     localStorage.setItem(keyListArr[i].substring(0, keyListArr[i].indexOf(":") + 1) + editWord + ":timeClock", localStorage.getItem(keyListArr[i]));
-
+ 
                     localStorage.removeItem(keyListArr[i]);
-
+ 
                 }
-
+ 
             }
-
+ 
              END TIMECLOCK NAMES*/
 
 
@@ -429,12 +401,7 @@ function updateCustom() {
 
 
             for (let i = 0; i < taskList.length; i++) {
-                let tempStatus = "open";
-                if (taskList[i].taskStatus === undefined) {
-                    taskList[i].taskStatus === tempStatus;
-                } else {
-                    taskList[i].taskStatus === document.querySelector("select[name='taskStatus']").value;
-                }
+                let tempStatus = item.taskStatus || "open";
                 if (i === Number(whichIndex)) {
                     taskList[i] = {
                         task: document.querySelector("input[name='updateWord']").value.toLowerCase().trimEnd().trimStart(),
@@ -1108,7 +1075,7 @@ if (localStorage.getItem("taskList")) {
     for (let i = 0; i < localStorage.length; i++) {
         for (let j = 0; j < tempTaskList.length; j++) {
             const key = localStorage.key(i);
-
+ 
             console.log("localStorage.key(i): " + localStorage.key(i))
             if (key.indexOf(":timeClock") !== -1) {
                 let exisitngHrs = JSON.parse(localStorage.getItem(localStorage.key(i)));
@@ -1116,12 +1083,12 @@ if (localStorage.getItem("taskList")) {
                     savedHours.push({ [localStorage.key(i)]: exisitngHrs });
                     keyListArr.push(key);
                 }
-
-
+ 
+ 
             }
-
+ 
         }
-
+ 
     }
 }
 for (let i = 0; i < savedHours.length; i++) {
@@ -1186,7 +1153,7 @@ const runTimeline = () => {
             if (tempTaskList[0].task !== "example task") {
                 removeExample.push(tempTaskList[i])
             }
-
+ 
         }
         tempTaskList = removeExample;
         console.log("tempTaskList[0].task " + tempTaskList[0].task + " - was weeded out");*/
