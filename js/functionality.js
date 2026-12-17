@@ -401,7 +401,7 @@ function updateCustom() {
 
 
             for (let i = 0; i < taskList.length; i++) {
-                let tempStatus = item.taskStatus || "open";
+                let tempStatus = taskList[i].taskStatus || "open";
                 if (i === Number(whichIndex)) {
                     taskList[i] = {
                         task: document.querySelector("input[name='updateWord']").value.toLowerCase().trimEnd().trimStart(),
