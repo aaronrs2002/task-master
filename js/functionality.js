@@ -312,13 +312,27 @@ function deleteTask(num) {
 
 }
 
+const escapeHtml = (cleanedUP) => {
+
+    return String(cleanedUP)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+
+
+};
+
+
 function updateCustom() {
     let taskList = [];
     Validate(["updateWord", "taskYear", "taskMonth", "taskDay", "startYear", "startMonth", "startDay"]);
     let detailsStr = "No Details";
     if (document.querySelector("textarea[name='taskDetails']").value !== "" && document.querySelector("textarea[name='taskDetails']").value !== undefined) {
 
-        detailsStr = document.querySelector("textarea[name='taskDetails']").value;
+        detailsStr = escapeHtml(document.querySelector("textarea[name='taskDetails']").value);
+
     }
     let taskGoalYears = document.querySelector("[name='taskYear']").value;
     let taskGoalMonths = document.querySelector("[name='taskMonth']").value;
@@ -345,8 +359,10 @@ function updateCustom() {
 
 
             if (tempWordList.indexOf(newWord) === -1) {
+                let taskTitle = document.querySelector("input[name='updateWord']").value.toLowerCase().trimEnd().trimStart();
+                taskTitle = escapeHtml(taskTitle);
                 taskList = [...taskList, {
-                    task: document.querySelector("input[name='updateWord']").value.toLowerCase().trimEnd().trimStart(),
+                    task: taskTitle,
                     taskStatus: document.querySelector("select[name='taskStatus']").value,
                     taskDetails: detailsStr,
                     details: document.querySelector("[name='updateDefinition']").value + ":" + targetDate, finished: false, startDate: startDateStr
@@ -371,43 +387,20 @@ function updateCustom() {
             let editWord = document.querySelector("input[name='updateWord']").value.toLowerCase();
 
 
-            /*START UPDATE TIMECLOCK NAMES
-            let initialWord = document.getElementById("localList").value;
-            let keyListArr = [];
-            for (let i = 0; i < localStorage.length; i++) {
-                const key = localStorage.key(i);
-                keyListArr.push(key);
- 
-            }
- 
-            for (let i = 0; i < keyListArr.length; i++) {
- 
-                if (keyListArr[i].indexOf(taskList[initialWord].task) !== -1) {
- 
-                    localStorage.setItem(keyListArr[i].substring(0, keyListArr[i].indexOf(":") + 1) + editWord + ":timeClock", localStorage.getItem(keyListArr[i]));
- 
-                    localStorage.removeItem(keyListArr[i]);
- 
-                }
- 
-            }
- 
-             END TIMECLOCK NAMES*/
-
-
-
-
-
-
 
             for (let i = 0; i < taskList.length; i++) {
-                let tempStatus = taskList[i].taskStatus || "open";
+
                 if (i === Number(whichIndex)) {
+
+                    const finishedAttr = document.querySelector("[data-finished]")?.getAttribute("data-finished");
+                    const isFinished = finishedAttr === "true";
+
                     taskList[i] = {
-                        task: document.querySelector("input[name='updateWord']").value.toLowerCase().trimEnd().trimStart(),
+                        task: escapeHtml(document.querySelector("input[name='updateWord']").value.toLowerCase().trimEnd().trimStart()),
                         taskStatus: document.querySelector("select[name='taskStatus']").value,
-                        taskDetails: document.querySelector("textarea[name='taskDetails']").value,
-                        details: document.querySelector("[name='updateDefinition']").value + ":" + targetDate, finished: document.querySelector("[data-finished]").getAttribute("data-finished"),
+                        taskDetails: detailsStr,
+
+                        details: document.querySelector("[name='updateDefinition']").value + ":" + targetDate, finished: isFinished,
                         startDate: startDateStr
                     };
                 }
@@ -424,7 +417,7 @@ function updateCustom() {
                     if (taskList[i].details.indexOf("danger") !== -1) {
                         priority = "High Priority";
                     }
-                    for (j = 0; j < tempEventObj.length; j++) {
+                    for (let j = 0; j < tempEventObj.length; j++) {
                         if (taskList[i].task === tempEventObj[j].task) {
                             tempEventObj[j].startDate = taskList[i].startDate;
                             tempEventObj[j].taskDetails = priority + " - Start: " + taskList[i].startDate + " - End: " + taskList[i].details.substring((taskList[i].details.indexOf(":") + 1), taskList[i].details.length).replaceAll("/", "-") + " - Status: " + taskList[i].taskStatus + " - Notes: " + taskList[i].taskDetails;
@@ -463,6 +456,10 @@ function updateCustom() {
     convertForCalendar("update");
     return false;
 }
+
+
+
+
 
 function downloadData() {
     let tempData = [];
