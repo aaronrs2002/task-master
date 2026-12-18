@@ -89,15 +89,15 @@ const buildList = (data, num) => {
         let tempStatus = taskList[i].taskStatus || "open";
         let details = taskList[i].details || "warning:12/31/2026";
         let taskDetails = taskList[i].taskDetails || "No Task Details";
-
+        const detailsColonPosition = details.indexOf(":");
         let urgencyColor = "info";
-        if (details.indexOf(":") !== -1) {
+        if (detailsColonPosition !== -1) {
 
 
-            if (LenghtOfTime(details.substring(details.indexOf(":") + 1)) < 2) {
+            if (LenghtOfTime(details.substring(detailsColonPosition + 1)) < 2) {
                 urgencyColor = "warning";
             }
-            if (LenghtOfTime(details.substring(details.indexOf(":") + 1)) < 0) {
+            if (LenghtOfTime(details.substring(detailsColonPosition + 1)) < 0) {
                 urgencyColor = "danger";
             }
 
@@ -122,7 +122,7 @@ const buildList = (data, num) => {
 
         console.log("shareBt: " + shareBt);
 
-        groceryListHTML += `<li onClick='editList(${i})' class='list-group-item pointer list-group-item-${colorCode}' data-finished='${taskList[i].finished}'  data-num='${i}' data-name='${taskList[i].task}' id='ticket-${i}'><div class='row'> <div class='p-2 col-md-3'> <button title='Deletes records of this task in all modules.' class='btn btn-danger btn-sm' onClick='deleteTask(${i})'><i  class='far fa-trash-alt'></i></button> <label> Ticket Title: ${taskList[i].task}</label></div><div class='p-2 col-md-3'><span class='badge bg bg-${urgencyColor}'>${LenghtOfTime(details.substring(details.indexOf(":") + 1))} Days until time is up.</span></div><div class='p-2 col-md-3'><span class='badge bg bg-${details.substring(0, details.indexOf(":"))}'>${details.substring(details.indexOf(":") + 1)} STATUS: ${tempStatus.toUpperCase()}</span></div><div  class='p-2 col-md-3'><h5>Task Status: ${tempStatus}</h5></div></div><div class='col-md-12' data-details='${i}' ><ul class='list-unstyled'><li><hr/><label>Ticket Details: </label><p>${taskDetails}</p></li><li>${shareBt}<div><i>If you want to share the budget, events and profiles select \"Build your own task list\". Then select  \"Download\" inside the \"Editing Panel\". </i></div></li></ul></div></div></li>`;
+        groceryListHTML += `<li onClick='editList(${i})' class='list-group-item pointer list-group-item-${colorCode}' data-finished='${taskList[i].finished}'  data-num='${i}' data-name='${taskList[i].task}' id='ticket-${i}'><div class='row'> <div class='p-2 col-md-3'> <button title='Deletes records of this task in all modules.' class='btn btn-danger btn-sm' onClick='deleteTask(${i})'><i  class='far fa-trash-alt'></i></button> <label> Ticket Title: ${taskList[i].task}</label></div><div class='p-2 col-md-3'><span class='badge bg bg-${urgencyColor}'>${LenghtOfTime(details.substring(detailsColonPosition + 1))} Days until time is up.</span></div><div class='p-2 col-md-3'><span class='badge bg bg-${details.substring(0, detailsColonPosition)}'>${details.substring(detailsColonPosition + 1)} STATUS: ${tempStatus.toUpperCase()}</span></div><div  class='p-2 col-md-3'><h5>Task Status: ${tempStatus}</h5></div></div><div class='col-md-12' data-details='${i}' ><ul class='list-unstyled'><li><hr/><label>Ticket Details: </label><p>${taskDetails}</p></li><li>${shareBt}<div><i>If you want to share the budget, events and profiles select \"Build your own task list\". Then select  \"Download\" inside the \"Editing Panel\". </i></div></li></ul></div></div></li>`;
 
     }
     document.getElementById("groceryListTarget").innerHTML = groceryListHTML;
