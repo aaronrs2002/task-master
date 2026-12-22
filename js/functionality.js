@@ -76,6 +76,28 @@ const selectWord = () => {
 
 }
 
+
+
+
+function alertPanelToggle(panelNum, openClose, event) {
+    if (event) {
+        event.stopPropagation();
+    }
+
+    const activePanel = document.querySelector(`#ticket-${panelNum} [data-alert='${panelNum}']`);
+
+    console.log(`panelNum: ${panelNum} (${typeof panelNum}) - openClose: ${openClose} (${typeof openClose})`);
+    console.log("Does this panel exist:", activePanel ? `Yes (alert #${activePanel.dataset.alert})` : "No");
+
+    if (activePanel) {
+        activePanel.classList.toggle("hide", !openClose);
+    }
+    return;
+}
+
+
+
+
 const buildList = (data, num) => {
     taskList = data;
 
@@ -120,9 +142,26 @@ const buildList = (data, num) => {
 
         let shareBt = `<a href="mailto:${emailTicket}" target="_blank" class="btn btn-info py-2"><i class="far fa-share-square"></i> Share Ticket</a>`;
 
-        console.log("shareBt: " + shareBt);
 
-        groceryListHTML += `<li onClick='editList(${i})' class='list-group-item pointer list-group-item-${colorCode}' data-finished='${taskList[i].finished}'  data-num='${i}' data-name='${taskList[i].task}' id='ticket-${i}'><div class='row'> <div class='p-2 col-md-3'> <button title='Deletes records of this task in all modules.' class='btn btn-danger btn-sm' onClick='deleteTask(${i})'><i  class='far fa-trash-alt'></i></button> <label> Ticket Title: ${taskList[i].task}</label></div><div class='p-2 col-md-3'><span class='badge bg bg-${urgencyColor}'>${LenghtOfTime(details.substring(detailsColonPosition + 1))} Days until time is up.</span></div><div class='p-2 col-md-3'><span class='badge bg bg-${details.substring(0, detailsColonPosition)}'>${details.substring(detailsColonPosition + 1)} STATUS: ${tempStatus.toUpperCase()}</span></div><div  class='p-2 col-md-3'><h5>Task Status: ${tempStatus}</h5></div></div><div class='col-md-12' data-details='${i}' ><ul class='list-unstyled'><li><hr/><label>Ticket Details: </label><p>${taskDetails}</p></li><li>${shareBt}<div><i>If you want to share the budget, events and profiles select \"Build your own task list\". Then select  \"Download\" inside the \"Editing Panel\". </i></div></li></ul></div></div></li>`;
+        //  let activeAlertPanel = document.querySelector("[data-alert='" + taskList[i].task + "]") || console.log("Something is wrong with the alert panel.");
+
+
+        // console.log("shareBt: " + shareBt);
+
+        groceryListHTML += `
+        <li class="list-group-item list-group-item-${colorCode}" data-finished="${taskList[i].finished}" data-num="${i}" data-name="${taskList[i].task}" id="ticket-${i}">
+            <div class="row w-100 hide" data-num="${i}" data-alert="${i}">
+                <div class="col-md-12 alert-warning">
+                <ul class='inline-block list-unstyled'>
+                    <li><p>Are you sure you want to delete "${taskList[i].task}"?</p></li>
+                    <li><div class="btn-group" role="group"><button class="btn btn-info btn-warning" onclick="event.stopPropagation(); deleteTask(${i})">Yes</button> <button class="btn btn-danger" onclick="alertPanelToggle(${i}, false, event)">No</button></div></li>
+                </ul>
+                    
+                   <hr/> 
+                    
+                </div>
+            </div><div class='row'> <div class='p-2 col-md-3'><button title='Deletes records of this task in all modules.' class='btn btn-danger btn-sm' onClick='alertPanelToggle("${i}", ${true})'><i  class='far fa-trash-alt'></i></button>
+        <label><u class='pointer text-decoration-underline'  onclick="editList(${i})" >Open Ticket: ${taskList[i].task}</u></label></div><div class='p-2 col-md-3'><span class='badge bg bg-${urgencyColor}'>${LenghtOfTime(details.substring(detailsColonPosition + 1))} Days until time is up.</span></div><div class='p-2 col-md-3'><span class='badge bg bg-${details.substring(0, detailsColonPosition)}'>${details.substring(detailsColonPosition + 1)} STATUS: ${tempStatus.toUpperCase()}</span></div><div  class='p-2 col-md-3'><h5>Task Status: ${tempStatus}</h5></div></div><div class='col-md-12' data-details='${i}' ><ul class='list-unstyled'><li><hr/><label>Ticket Details: </label><p>${taskDetails}</p></li><li>${shareBt}<div><i>If you want to share the budget, events and profiles select \"Build your own task list\". Then select  \"Download\" inside the \"Editing Panel\". </i></div></li></ul></div></li>`;
 
     }
     document.getElementById("groceryListTarget").innerHTML = groceryListHTML;
@@ -140,6 +179,8 @@ const buildList = (data, num) => {
 }
 
 
+
+
 const filterList = () => {
     let searchFor = document.querySelector("[name='filter']").value.toLowerCase();
     [].forEach.call(document.querySelectorAll("[data-name]"), (e) => {
@@ -153,6 +194,22 @@ const filterList = () => {
 }
 
 const editList = (num) => {
+
+    if (document.querySelector("li[data-name].active#ticket-" + num)) {
+        return;
+    } else {
+
+        [].forEach.call(document.querySelectorAll("li[data-name].active"), (e) => {
+            if (e === num) {
+                e.classList.add("active");
+            } else {
+                e.classList.remove("active");
+
+            }
+        });
+
+
+    }
 
 
     if ((typeof num) === "string") {
@@ -225,7 +282,7 @@ function loadList(data) {
 }
 
 function updateCRUD(update) {
-    document.getElementById("updateBt").innerHTML = "Submit: " + update + " item.";
+    document.getElementById("updateBt").innerHTML = "Submit: " + update + " taskList[i].";
     [].forEach.call(document.querySelectorAll("[data-edit]"), function (e) {
         e.classList.remove("active");
     });
@@ -1129,11 +1186,11 @@ const runTimeline = () => {
 
 
 
-    console.log("localStorage.getItem('taskList'): " + localStorage.getItem("taskList"));
+    //console.log("localStorage.getItem('taskList'): " + localStorage.getItem("taskList"));
     if (localStorage.getItem("taskList")) {
 
         tempTaskList = JSON.parse(localStorage.getItem("taskList"));
-        console.log("JSON.stringify(tempTaskList): " + JSON.stringify(tempTaskList));
+        //  console.log("JSON.stringify(tempTaskList): " + JSON.stringify(tempTaskList));
     }
     if (localStorage.getItem("taskList") === "[]") {
         localStorage.removeItem("taskList")
@@ -1173,7 +1230,7 @@ const runTimeline = () => {
                 console.log("There was no start date: " + error);
             }
 
-            console.log("JSON.stringify(tempTaskList[i]: " + JSON.stringify(tempTaskList[i]));
+            //console.log("JSON.stringify(tempTaskList[i]: " + JSON.stringify(tempTaskList[i]));
             let tempEndYr = tempTaskList[i].details.substring(tempTaskList[i].details.length - 4, tempTaskList[i].details.length);
             let tempEndDy = tempTaskList[i].details.substring(tempTaskList[i].details.indexOf(":") + 4, tempTaskList[i].details.indexOf(":") + 6);
             let tempEndMo = tempTaskList[i].details.substring(tempTaskList[i].details.indexOf(":") + 1, tempTaskList[i].details.indexOf(":") + 3);
