@@ -149,7 +149,7 @@ const buildList = (data, num) => {
         // console.log("shareBt: " + shareBt);
 
         groceryListHTML += `
-        <li class="list-group-item list-group-item-${colorCode}" data-finished="${taskList[i].finished}" data-num="${i}" data-name="${taskList[i].task}" id="ticket-${i}">
+        <li class="list-group-item list-group-item-${taskList[i].taskStatus === "complete" ? "success" : "danger"}" data-finished="${taskList[i].finished}" data-num="${i}" data-name="${taskList[i].task}" id="ticket-${i}">
             <div class="row w-100 hide" data-num="${i}" data-alert="${i}">
                 <div class="col-md-12 alert-warning">
                 <ul class='inline-block list-unstyled'>
