@@ -195,23 +195,6 @@ const filterList = () => {
 
 const editList = (num) => {
 
-    if (document.querySelector("li[data-name].active#ticket-" + num)) {
-        return;
-    } else {
-
-        [].forEach.call(document.querySelectorAll("li[data-name].active"), (e) => {
-            if (e === num) {
-                e.classList.add("active");
-            } else {
-                e.classList.remove("active");
-
-            }
-        });
-
-
-    }
-
-
     if ((typeof num) === "string") {
         for (let i = 0; i < taskList.length; i++) {
             if (num === taskList[i].task) {
