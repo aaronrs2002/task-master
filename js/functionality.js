@@ -100,6 +100,7 @@ function alertPanelToggle(panelNum, openClose, event) {
 
 const buildList = (data, num) => {
     taskList = data;
+    (typeof num) === "number" ? num : 0;
 
 
 
@@ -172,7 +173,7 @@ const buildList = (data, num) => {
     try {
         document.querySelector("[data-details='" + num + "']").classList.remove("hide");
     } catch (error) {
-        console.log("Nothing selected yet: " + error);
+        console.log("Nothing selected yet: " + error + " - num: " + num);
     }
 
 }
@@ -193,6 +194,8 @@ const filterList = () => {
 }
 
 const editList = (num) => {
+
+    console.log("num: " + num);
 
     if ((typeof num) === "string") {
         for (let i = 0; i < taskList.length; i++) {
@@ -389,7 +392,8 @@ function updateCustom() {
     let detailsStr = "No Details";
     if (document.querySelector("textarea[name='taskDetails']").value !== "" && document.querySelector("textarea[name='taskDetails']").value !== undefined) {
 
-        detailsStr = escapeHtml(document.querySelector("textarea[name='taskDetails']").value);
+        // detailsStr = escapeHtml(document.querySelector("textarea[name='taskDetails']").value);
+        detailsStr = document.querySelector("textarea[name='taskDetails']").value;
 
     }
     let taskGoalYears = document.querySelector("[name='taskYear']").value;
