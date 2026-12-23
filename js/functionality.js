@@ -49,7 +49,7 @@ const selectWord = () => {
         startDate = taskList[wordSelected].startDate;
     }
 
-    // let startDate = taskList[wordSelected].details.substring(taskList[wordSelected].details.length - 4, taskList[wordSelected].details.length);
+    // let startDate = taskList[wordSelected].details.substring(taskList[wordSelected].details.length-4, taskList[wordSelected].details.length);
     let startYrStr = startDate.substring(0, 4);
     let startMoStr = startDate.substring(5, 7);
     let startDyStr = startDate.substring(8, 10);
@@ -86,7 +86,7 @@ function alertPanelToggle(panelNum, openClose, event) {
 
     const activePanel = document.querySelector(`#ticket-${panelNum} [data-alert='${panelNum}']`);
 
-    console.log(`panelNum: ${panelNum} (${typeof panelNum}) - openClose: ${openClose} (${typeof openClose})`);
+    console.log(`panelNum: ${panelNum} (${typeof panelNum})-openClose: ${openClose} (${typeof openClose})`);
     console.log("Does this panel exist:", activePanel ? `Yes(alert #${activePanel.dataset.alert})` : "No");
 
     if (activePanel) {
@@ -148,7 +148,7 @@ const buildList = (data, num) => {
 
         // console.log("shareBt: " + shareBt);
 
-        groceryListHTML += `<li class="list-group-item list-group-item-${taskList[i].taskStatus === "complete" ? "success" : "danger"}" data - finished="${taskList[i].finished}" data - num="${i}" data - name="${taskList[i].task}" id = "ticket-${i}" >
+        groceryListHTML += `<li class="list-group-item list-group-item-${taskList[i].taskStatus === "complete" ? "success" : "danger"}" data-finished="${taskList[i].finished}" data-num="${i}" data-name="${taskList[i].task}" id = "ticket-${i}" >
             <div class="row w-100 hide" data-num="${i}" data-alert="${i}">
                 <div class="col-md-12 alert-warning">
                 <ul class='inline-block list-unstyled'>
@@ -480,7 +480,7 @@ function updateCustom() {
                     for (let j = 0; j < tempEventObj.length; j++) {
                         if (taskList[i].task === tempEventObj[j].task) {
                             tempEventObj[j].startDate = taskList[i].startDate;
-                            tempEventObj[j].taskDetails = priority + " - Start: " + taskList[i].startDate + " - End: " + taskList[i].details.substring((taskList[i].details.indexOf(":") + 1), taskList[i].details.length).replaceAll("/", "-") + " - Status: " + taskList[i].taskStatus + " - Notes: " + taskList[i].taskDetails;
+                            tempEventObj[j].taskDetails = priority + "-Start: " + taskList[i].startDate + "-End: " + taskList[i].details.substring((taskList[i].details.indexOf(":") + 1), taskList[i].details.length).replaceAll("/", "-") + "-Status: " + taskList[i].taskStatus + "-Notes: " + taskList[i].taskDetails;
                         }
                     }
 
@@ -661,7 +661,7 @@ function handleOnSubmit(event, type, merge) {
                 for (let i = 0; i < tempTasks.timeClock.length; i++) {
                     let timeClockId = timeClockKeysArr[i];
 
-                    // console.log("Saving each key to local storage - timeClockKeysArr[i]: " + timeClockKeysArr[i])
+                    // console.log("Saving each key to local storage-timeClockKeysArr[i]: " + timeClockKeysArr[i])
                     localStorage.setItem(timeClockKeysArr[i], JSON.stringify(tempTasks.timeClock[i][timeClockId]));
                 }
             } catch (error) {
@@ -691,7 +691,7 @@ function handleOnSubmit(event, type, merge) {
              } catch (error) {
                  console.log("no budget yet: " + error)
              }*/
-            //  console.log("type: " + type + " - merge: " + merge);
+            //  console.log("type: " + type + "-merge: " + merge);
 
             if (type === "json") {
                 //   console.log("WE GO PAST type: " + type);
@@ -890,7 +890,7 @@ function handleOnSubmit(event, type, merge) {
 
                             //for (const key in tempTasks.timeClock) {
                             /* for (const [key, value] of Object.entries(tempTasks.timeClock)) {
-                                 console.log("key: " + key + " - localKey: " + localKey);
+                                 console.log("key: " + key + "-localKey: " + localKey);
                                  if (key === localKey) {
                                      let currentHrs = JSON.parse(localStorage.getItem(localKey));
                                      for (let j = 0; j < currentHrs.length; j++) {
@@ -1051,7 +1051,7 @@ function handleOnSubmit(event, type, merge) {
                                 localStorage.setItem(tempTaskId, JSON.stringify(tempObj));
 
                             } else {
-                                console.log("THERE WAS NO tempTaskId: " + tempTaskId + " - WE ARE SAVING IT NEW")
+                                console.log("THERE WAS NO tempTaskId: " + tempTaskId + "-WE ARE SAVING IT NEW")
                                 localStorage.setItem(tempTaskId, JSON.stringify(tempTasks.budget[i]));
                             }
                         }
@@ -1126,7 +1126,7 @@ if (localStorage.getItem("taskList")) {
     tempTaskList = JSON.parse(localStorage.getItem("taskList"));
 }
 
-//console.log("JSON.stringify(tempTaskList): " + JSON.stringify(tempTaskList) + " - localStorage.length: " + localStorage.length)
+//console.log("JSON.stringify(tempTaskList): " + JSON.stringify(tempTaskList) + "-localStorage.length: " + localStorage.length)
 
 /*
 if (localStorage.getItem("taskList")) {
@@ -1214,7 +1214,7 @@ const runTimeline = () => {
  
         }
         tempTaskList = removeExample;
-        console.log("tempTaskList[0].task " + tempTaskList[0].task + " - was weeded out");*/
+        console.log("tempTaskList[0].task " + tempTaskList[0].task + "-was weeded out");*/
 
     }
 
