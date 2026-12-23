@@ -246,7 +246,7 @@ function toggleEdit(hideShow) {
 
 
 function loadList(data) {
-    let customListHTML = "<option>Select Ticket</option>";
+    let customListHTML = "<option value='default'>Select Ticket</option>";
     document.getElementById("localList").innerHTML = "";
     let listCk = [];
     let temptaskList = data;
@@ -265,34 +265,43 @@ function loadList(data) {
 }
 
 function updateCRUD(update) {
-    document.getElementById("updateBt").innerHTML = "Submit: " + update + " taskList[i].";
-    [].forEach.call(document.querySelectorAll("[data-edit]"), function (e) {
-        e.classList.remove("active");
-    });
-    document.querySelector("[data-edit='" + update + "']").classList.add("active");
-    document.querySelector("textarea[name='taskDetails']").value = "";
-    if (update === "add") {
-        document.getElementById("localList").classList.add("hide");
-        document.querySelector("input[name='updateWord']").value = ""
-        document.querySelector("[name='updateDefinition']").selectedIndex = 0;
+    localStorage.getItem("taskList") ? savedTaskList = JSON.parse(localStorage.getItem("taskList")) : savedTaskList = [];
 
-        document.querySelector("[name='startYear']").value = timeStamp().substring(0, 4);
-        document.querySelector("[name='startMonth']").value = timeStamp().substring(5, 7);
-        document.querySelector("[name='startDay']").value = timeStamp().substring(8, 10);
-
-        document.querySelector("[name='taskYear']").value = timeStamp().substring(0, 4);
-        document.querySelector("[name='taskMonth']").value = timeStamp().substring(5, 7);
-        document.querySelector("[name='taskDay']").value = timeStamp().substring(8, 10);
-        document.querySelector("input[name='updateWord']").setAttribute("placeholder", "Task/Item");
-        document.querySelector("input[name='updateWord']").disabled = false;
-
+    let activeEditItem = document.querySelector("select#localList").value;
+    if (!activeEditItem) {
+        console.log("We are skipping the active selection.");
     } else {
-        document.getElementById("localList").classList.remove("hide");
-        document.querySelector("input[name='updateWord']").setAttribute("placeholder", document.querySelector("#localList").value);
-        document.querySelector("input[name='updateWord']").disabled = true;
-    }
+        document.getElementById("updateBt").innerHTML = `Submit: ${update}: ${activeEditItem === "default" ? 0 : activeEditItem[Number(document.querySelector("select#localList").value)].task}.`;
+        [].forEach.call(document.querySelectorAll("[data-edit]"), function (e) {
+            e.classList.remove("active");
+        });
+        document.querySelector("[data-edit='" + update + "']").classList.add("active");
+        document.querySelector("textarea[name='taskDetails']").value = "";
+        if (update === "add") {
+            console.log("update =" + update);
+            document.getElementById("localList").classList.add("hide");
+            document.querySelector("input[name='updateWord']").value = ""
+            document.querySelector("[name='updateDefinition']").selectedIndex = 0;
 
-    CRUD = update;
+            document.querySelector("[name='startYear']").value = timeStamp().substring(0, 4);
+            document.querySelector("[name='startMonth']").value = timeStamp().substring(5, 7);
+            document.querySelector("[name='startDay']").value = timeStamp().substring(8, 10);
+
+            document.querySelector("[name='taskYear']").value = timeStamp().substring(0, 4);
+            document.querySelector("[name='taskMonth']").value = timeStamp().substring(5, 7);
+            document.querySelector("[name='taskDay']").value = timeStamp().substring(8, 10);
+            document.querySelector("input[name='updateWord']").setAttribute("placeholder", "Task/Item");
+            document.querySelector("input[name='updateWord']").disabled = false;
+
+        } else {
+            console.log("update =" + update);
+            document.getElementById("localList").classList.remove("hide");
+            document.querySelector("input[name='updateWord']").setAttribute("placeholder", document.querySelector("#localList").value);
+            document.querySelector("input[name='updateWord']").disabled = true;
+        }
+
+        CRUD = update;
+    }
 }
 
 
