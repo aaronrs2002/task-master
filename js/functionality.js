@@ -271,7 +271,7 @@ function updateCRUD(update) {
     if (!activeEditItem) {
         console.log("We are skipping the active selection.");
     } else {
-        document.getElementById("updateBt").innerHTML = `Submit: ${update}: ${activeEditItem === "default" ? 0 : activeEditItem[Number(document.querySelector("select#localList").value)].task}.`;
+        document.getElementById("updateBt").innerHTML = `Submit: ${update}: ${activeEditItem === "default" ? savedTaskList[0].task : savedTaskList[Number(document.querySelector("select#localList").value)].task}.`;
         [].forEach.call(document.querySelectorAll("[data-edit]"), function (e) {
             e.classList.remove("active");
         });
