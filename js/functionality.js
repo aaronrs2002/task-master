@@ -27,7 +27,7 @@ const selectWord = () => {
     if (wordSelected === "default") {
         return false;
     }
-
+    document.getElementById("updateBt").innerHTML = `Update: ${taskList[wordSelected].task}`;
     document.querySelector("[name='updateWord']").value = taskList[wordSelected].task;
     document.querySelector("select[name='taskStatus']").value = taskList[wordSelected].taskStatus;
     document.querySelector("[name='taskDetails']").value = taskList[wordSelected].taskDetails;
@@ -84,10 +84,10 @@ function alertPanelToggle(panelNum, openClose, event) {
         event.stopPropagation();
     }
 
-    const activePanel = document.querySelector(`#ticket-${panelNum} [data-alert='${panelNum}']`);
+    const activePanel = document.querySelector(`#ticket - ${panelNum} [data - alert='${panelNum}']`);
 
     console.log(`panelNum: ${panelNum} (${typeof panelNum}) - openClose: ${openClose} (${typeof openClose})`);
-    console.log("Does this panel exist:", activePanel ? `Yes (alert #${activePanel.dataset.alert})` : "No");
+    console.log("Does this panel exist:", activePanel ? `Yes(alert #${activePanel.dataset.alert})` : "No");
 
     if (activePanel) {
         activePanel.classList.toggle("hide", !openClose);
@@ -136,11 +136,11 @@ const buildList = (data, num) => {
         if (whatIsTheURL.toString().indexOf(":3000") !== -1) {
             appurl = "http://192.168.0.88:3000/";
         }
-        let shareHref = `${appurl}?details=${encodeURIComponent(details)}&taskDetails=${encodeURIComponent(taskList[i].taskDetails)}&finished=${encodeURIComponent(taskList[i].finished)}&startDate=${encodeURIComponent(taskList[i].startDate)}&task=${encodeURIComponent(taskList[i].task)}&taskStatus=${encodeURIComponent(tempStatus)}&`;
+        let shareHref = `${appurl}?details = ${encodeURIComponent(details)}& taskDetails=${encodeURIComponent(taskList[i].taskDetails)}& finished=${encodeURIComponent(taskList[i].finished)}& startDate=${encodeURIComponent(taskList[i].startDate)}& task=${encodeURIComponent(taskList[i].task)}& taskStatus=${encodeURIComponent(tempStatus)}& `;
 
-        emailTicket = `${targetEmail}?subject=${encodeURIComponent("Adding Ticket: " + taskList[i].task)}&body=${encodeURIComponent(shareHref)}`;
+        emailTicket = `${targetEmail}?subject = ${encodeURIComponent("Adding Ticket: " + taskList[i].task)}& body=${encodeURIComponent(shareHref)} `;
 
-        let shareBt = `<a href="mailto:${emailTicket}" target="_blank" class="btn btn-info py-2"><i class="far fa-share-square"></i> Share Ticket</a>`;
+        let shareBt = `<a href = "mailto:${emailTicket}" target = "_blank" class="btn btn-info py-2" > <i class="far fa-share-square"></i> Share Ticket</a> `;
 
 
         //  let activeAlertPanel = document.querySelector("[data-alert='" + taskList[i].task + "]") || console.log("Something is wrong with the alert panel.");
@@ -148,8 +148,7 @@ const buildList = (data, num) => {
 
         // console.log("shareBt: " + shareBt);
 
-        groceryListHTML += `
-        <li class="list-group-item list-group-item-${taskList[i].taskStatus === "complete" ? "success" : "danger"}" data-finished="${taskList[i].finished}" data-num="${i}" data-name="${taskList[i].task}" id="ticket-${i}">
+        groceryListHTML += `<li class="list-group-item list-group-item-${taskList[i].taskStatus === "complete" ? "success" : "danger"}" data - finished="${taskList[i].finished}" data - num="${i}" data - name="${taskList[i].task}" id = "ticket-${i}" >
             <div class="row w-100 hide" data-num="${i}" data-alert="${i}">
                 <div class="col-md-12 alert-warning">
                 <ul class='inline-block list-unstyled'>
@@ -161,7 +160,7 @@ const buildList = (data, num) => {
                     
                 </div>
             </div><div class='row'> <div class='p-2 col-md-3'><button title='Deletes records of this task in all modules.' class='btn btn-danger btn-sm' onClick='alertPanelToggle("${i}", ${true})'><i  class='far fa-trash-alt'></i></button>
-        <label><u class='pointer text-decoration-underline'  onclick="editList(${i})" >Open Ticket: ${taskList[i].task}</u></label></div><div class='p-2 col-md-3'><span class='badge bg bg-${urgencyColor}'>${LenghtOfTime(details.substring(detailsColonPosition + 1))} Days until time is up.</span></div><div class='p-2 col-md-3'><span class='badge bg bg-${details.substring(0, detailsColonPosition)}'>${details.substring(detailsColonPosition + 1)} STATUS: ${tempStatus.toUpperCase()}</span></div><div  class='p-2 col-md-3'><h5>Task Status: ${tempStatus}</h5></div></div><div class='col-md-12' data-details='${i}' ><ul class='list-unstyled'><li><hr/><label>Ticket Details: </label><p>${taskDetails}</p></li><li>${shareBt}<div><i>If you want to share the budget, events and profiles select \"Build your own task list\". Then select  \"Download\" inside the \"Editing Panel\". </i></div></li></ul></div></li>`;
+        <label><u class='pointer text-decoration-underline'  onclick="editList(${i})" >Open Ticket: ${taskList[i].task}</u></label></div><div class='p-2 col-md-3'><span class='badge bg bg-${urgencyColor}'>${LenghtOfTime(details.substring(detailsColonPosition + 1))} Days until time is up.</span></div><div class='p-2 col-md-3'><span class='badge bg bg-${details.substring(0, detailsColonPosition)}'>${details.substring(detailsColonPosition + 1)} STATUS: ${tempStatus.toUpperCase()}</span></div><div  class='p-2 col-md-3'><h5>Task Status: ${tempStatus}</h5></div></div><div class='col-md-12' data-details='${i}' ><ul class='list-unstyled'><li><hr/><label>Ticket Details: </label><p>${taskDetails}</p></li><li>${shareBt}<div><i>If you want to share the budget, events and profiles select \"Build your own task list\". Then select  \"Download\" inside the \"Editing Panel\". </i></div></li></ul></div></li > `;
 
     }
     document.getElementById("groceryListTarget").innerHTML = groceryListHTML;
@@ -271,7 +270,7 @@ function updateCRUD(update) {
     if (!activeEditItem) {
         console.log("We are skipping the active selection.");
     } else {
-        document.getElementById("updateBt").innerHTML = `Submit: ${update}: ${activeEditItem === "default" ? savedTaskList[0].task : savedTaskList[Number(document.querySelector("select#localList").value)].task}.`;
+        document.getElementById("updateBt").innerHTML = `Submit ${update}: ${activeEditItem === "default" ? activeEditItem = "Select Task Above" : activeEditItem = savedTaskList[Number(document.querySelector("select#localList").value)].task} `;
         [].forEach.call(document.querySelectorAll("[data-edit]"), function (e) {
             e.classList.remove("active");
         });
@@ -294,15 +293,25 @@ function updateCRUD(update) {
             document.querySelector("input[name='updateWord']").disabled = false;
 
         } else {
-            console.log("update =" + update);
-            document.getElementById("localList").classList.remove("hide");
-            document.querySelector("input[name='updateWord']").setAttribute("placeholder", document.querySelector("#localList").value);
-            document.querySelector("input[name='updateWord']").disabled = true;
-        }
+            let selectedItem = document.querySelector("#localList").value;
+            if (selectedItem === "default" ? "Edit Mode" : selectedItem) {
+                console.log("update =" + update);
+                document.getElementById("localList").classList.remove("hide");
+                document.querySelector("input[name='updateWord']").setAttribute("placeholder", selectedItem);
+                document.querySelector("input[name='updateWord']").disabled = true;
+            } else {
+                globalAlert("alert-warning", "You need to select a task to edit.");
+                return;
 
-        CRUD = update;
+            }
+
+
+            CRUD = update;
+        }
     }
+
 }
+
 
 
 function deleteTask(num) {
@@ -586,7 +595,7 @@ function handleOnChange(event) {
 
         document.querySelector("#fileUpload").classList.remove("hide");
         document.querySelector("#fileMerge").classList.remove("hide");
-        globalAlert("alert-warning", `File selected. Now, Select between \"updoading new data\", or merging with your current data.`);
+        globalAlert("alert-warning", `File selected.Now, Select between \"updoading new data\", or merging with your current data.`);
     } else {
         document.querySelector("#fileUpload").classList.add("hide");
         document.querySelector("#fileMerge").classList.add("hide");
