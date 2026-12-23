@@ -84,7 +84,7 @@ function alertPanelToggle(panelNum, openClose, event) {
         event.stopPropagation();
     }
 
-    const activePanel = document.querySelector(`#ticket - ${panelNum} [data - alert='${panelNum}']`);
+    const activePanel = document.querySelector(`#ticket-${panelNum} [data-alert='${panelNum}']`);
 
     console.log(`panelNum: ${panelNum} (${typeof panelNum}) - openClose: ${openClose} (${typeof openClose})`);
     console.log("Does this panel exist:", activePanel ? `Yes(alert #${activePanel.dataset.alert})` : "No");
@@ -270,7 +270,7 @@ function updateCRUD(update) {
     if (!activeEditItem) {
         console.log("We are skipping the active selection.");
     } else {
-        document.getElementById("updateBt").innerHTML = `Submit ${update}: ${activeEditItem === "default" ? activeEditItem = "Select Task Above" : activeEditItem = savedTaskList[Number(document.querySelector("select#localList").value)].task} `;
+        document.getElementById("updateBt").innerHTML = `${activeEditItem === "default" ? activeEditItem = update : activeEditItem = savedTaskList[Number(document.querySelector("select#localList").value)].task} `;
         [].forEach.call(document.querySelectorAll("[data-edit]"), function (e) {
             e.classList.remove("active");
         });
@@ -428,6 +428,8 @@ function updateCustom() {
                 globalAlert("alert-success", newWord + " added.");
                 newWord = "";
                 document.querySelector("[name='updateDefinition']").value = "";
+
+
             } else {
                 globalAlert("alert-danger", "This list already contains " + newWord + ".");
                 return false;
@@ -507,6 +509,7 @@ function updateCustom() {
     document.querySelector("[name='updateDefinition']").selectedIndex = 0;
     document.querySelector("select[name='taskStatus']").value = "open";
     document.querySelector("[name='taskDetails']").value = "";
+    document.getElementById("updateBt").innerHTML = update;
     for (let i = 0; i < taskList.length; i++) {
         calendarData.push({ title: taskList[i].task, start: startDateStr, end: calendarTargetDate });
     }
