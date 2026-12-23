@@ -154,7 +154,7 @@ const buildList = (data, num) => {
                 <div class="col-md-12 alert-warning">
                 <ul class='inline-block list-unstyled'>
                     <li><p>Are you sure you want to delete "${taskList[i].task}"?</p></li>
-                    <li><div class="btn-group" role="group"><button class="btn btn-info btn-warning" onclick="event.stopPropagation(); deleteTask(${i})">Yes</button> <button class="btn btn-danger" onclick="alertPanelToggle(${i}, false, event)">No</button></div></li>
+                    <li><div class="btn-group" role="group"><button class="btn btn-info btn-danger" onclick="event.stopPropagation(); deleteTask(${i})">Yes</button> <button class="btn btn-secondary" onclick="alertPanelToggle(${i}, false, event)">No</button></div></li>
                 </ul>
                     
                    <hr/> 
