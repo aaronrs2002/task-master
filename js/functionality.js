@@ -49,7 +49,7 @@ const selectWord = () => {
         startDate = taskList[wordSelected].startDate;
     }
 
-    // let startDate = taskList[wordSelected].details.substring(taskList[wordSelected].details.length-4, taskList[wordSelected].details.length);
+    // let startDate=taskList[wordSelected].details.substring(taskList[wordSelected].details.length-4, taskList[wordSelected].details.length);
     let startYrStr = startDate.substring(0, 4);
     let startMoStr = startDate.substring(5, 7);
     let startDyStr = startDate.substring(8, 10);
@@ -137,19 +137,21 @@ const buildList = (data, num) => {
         if (whatIsTheURL.toString().indexOf(":3000") !== -1) {
             appurl = "http://192.168.0.88:3000/";
         }
-        let shareHref = `${appurl}?details = ${encodeURIComponent(details)}& taskDetails=${encodeURIComponent(taskList[i].taskDetails)}& finished=${encodeURIComponent(taskList[i].finished)}& startDate=${encodeURIComponent(taskList[i].startDate)}& task=${encodeURIComponent(taskList[i].task)}& taskStatus=${encodeURIComponent(tempStatus)}& `;
+        let shareHref = `${appurl}?details=${encodeURIComponent(details)}&taskDetails=${encodeURIComponent(taskList[i].taskDetails)}
+        &finished=${encodeURIComponent(taskList[i].finished)}&startDate=${encodeURIComponent(taskList[i].startDate)}& 
+        task=${encodeURIComponent(taskList[i].task)}&taskStatus=${encodeURIComponent(tempStatus)}&`;
 
-        emailTicket = `${targetEmail}?subject = ${encodeURIComponent("Adding Ticket: " + taskList[i].task)}& body=${encodeURIComponent(shareHref)} `;
+        emailTicket = `${targetEmail}?subject=${encodeURIComponent("Adding Ticket: " + taskList[i].task)}& body=${encodeURIComponent(shareHref)} `;
 
-        let shareBt = `<a href = "mailto:${emailTicket}" target = "_blank" class="btn btn-info py-2" > <i class="far fa-share-square"></i> Share Ticket</a> `;
+        let shareBt = `<a href="mailto:${emailTicket}" target="_blank" class="btn btn-info py-2" > <i class="far fa-share-square"></i> Share Ticket</a> `;
 
 
-        //  let activeAlertPanel = document.querySelector("[data-alert='" + taskList[i].task + "]") || console.log("Something is wrong with the alert panel.");
+        //  let activeAlertPanel=document.querySelector("[data-alert='" + taskList[i].task + "]") || console.log("Something is wrong with the alert panel.");
 
 
         // console.log("shareBt: " + shareBt);
 
-        groceryListHTML += `<li class="list-group-item list-group-item-${taskList[i].taskStatus === "complete" ? "success" : "danger"}" data-finished="${taskList[i].finished}" data-num="${i}" data-name="${taskList[i].task}" id = "ticket-${i}" >
+        groceryListHTML += `<li class="list-group-item list-group-item-${taskList[i].taskStatus === "complete" ? "success" : "danger"}" data-finished="${taskList[i].finished}" data-num="${i}" data-name="${taskList[i].task}" id="ticket-${i}" >
             <div class="row w-100 hide" data-num="${i}" data-alert="${i}">
                 <div class="col-md-12 alert-warning">
                 <ul class='inline-block list-unstyled'>
@@ -392,7 +394,7 @@ function updateCustom() {
     let detailsStr = "No Details";
     if (document.querySelector("textarea[name='taskDetails']").value !== "" && document.querySelector("textarea[name='taskDetails']").value !== undefined) {
 
-        // detailsStr = escapeHtml(document.querySelector("textarea[name='taskDetails']").value);
+        // detailsStr=escapeHtml(document.querySelector("textarea[name='taskDetails']").value);
         detailsStr = document.querySelector("textarea[name='taskDetails']").value;
 
     }
@@ -535,7 +537,7 @@ function downloadData() {
 
 
     if (localStorage.getItem("invoices")) {
-        //  tempData = [...tempData, { invoices: JSON.parse(localStorage.getItem("invoices")) }];
+        //  tempData=[...tempData, { invoices: JSON.parse(localStorage.getItem("invoices")) }];
         // tempData.push({ invoices: JSON.parse(localStorage.getItem("invoices")) });
         tempData = { taskList: JSON.parse(localStorage.getItem("taskList")), invoices: JSON.parse(localStorage.getItem("invoices")), timeClock: [], budget: [], profiles: [], amountList: [] };
 
@@ -679,7 +681,7 @@ function handleOnSubmit(event, type, merge) {
  
                  console.log("JSON.stringify(tempTasks.budget): " + JSON.stringify(tempTasks.budget))
  
-                  for (let i = 0; i < tempTasks.budget.length; i++) {
+                  for (let i=0; i < tempTasks.budget.length; i++) {
                       if (key.indexOf(":BUDGET:") !== -1) {
  
                           if (keyListArr.indexOf(key) === -1) {
@@ -734,7 +736,7 @@ function handleOnSubmit(event, type, merge) {
                             if (localStorage.getItem(tempTaskId)) {
                                 let tempObj = JSON.parse(localStorage.getItem(tempTaskId));
                                 let iterableObj = [];
-                                // tempObj = [...tempObj, tempTasks.budget[i]];
+                                // tempObj=[...tempObj, tempTasks.budget[i]];
                                 if (tempObj.length === undefined) {
                                     iterableObj.push(tempObj);
                                     tempObj = iterableObj;
@@ -853,7 +855,7 @@ function handleOnSubmit(event, type, merge) {
                             }
                             localStorage.setItem("taskList", JSON.stringify(tempTasksObj))
                         }
-                        //tempTasksObj = [...JSON.parse(localStorage.getItem("taskList")), ...tempTasks.taskList];
+                        //tempTasksObj=[...JSON.parse(localStorage.getItem("taskList")), ...tempTasks.taskList];
 
 
                     } catch (error) {
@@ -862,10 +864,10 @@ function handleOnSubmit(event, type, merge) {
                         //  console.log(" JSON.stringify(tempTasksObj): " + JSON.stringify(tempTasksObj));
                         /* tempTasksObj.push(JSON.parse(localStorage.getItem("taskList")));
                          if (tempTasksObj.length > 0) {
-                             tempTasksObj = [...tempTasksObj, ...tempTasks.taskList];
+                             tempTasksObj=[...tempTasksObj, ...tempTasks.taskList];
      
                          } else {
-                             tempTasksObj = tempTasks.taskList;
+                             tempTasksObj=tempTasks.taskList;
      
                          }*/
 
@@ -889,19 +891,19 @@ function handleOnSubmit(event, type, merge) {
 
                             //aaron@web-presence.biz:merge hours json:timeClock
 
-                            //for (let i = j; j < tempTasks.timeClock.length; i++) {  
+                            //for (let i=j; j < tempTasks.timeClock.length; i++) {  
                             // 
 
                             //for (const key in tempTasks.timeClock) {
                             /* for (const [key, value] of Object.entries(tempTasks.timeClock)) {
                                  console.log("key: " + key + "-localKey: " + localKey);
                                  if (key === localKey) {
-                                     let currentHrs = JSON.parse(localStorage.getItem(localKey));
-                                     for (let j = 0; j < currentHrs.length; j++) {
+                                     let currentHrs=JSON.parse(localStorage.getItem(localKey));
+                                     for (let j=0; j < currentHrs.length; j++) {
                                          timesIn.push(currentHrs[j].timeIn)
  
                                      }
-                                     for (let j = 0; j < tempTasks.timeClock.length; j++) {
+                                     for (let j=0; j < tempTasks.timeClock.length; j++) {
                                          if (timesIn.indexOf(tempTasks.timeClock[j].timeIn) === -1) {
                                              currentHrs.push(tempTasks.timeClock[j]);
                                          }
@@ -914,8 +916,8 @@ function handleOnSubmit(event, type, merge) {
  
                              }*/
                         }
-                        /* for (let j = 0; j < tempTaskList.length; j++) {
-                             const key = localStorage.key(i);
+                        /* for (let j=0; j < tempTaskList.length; j++) {
+                             const key=localStorage.key(i);
              
              
                              if (key.indexOf(":timeClock") !== -1) {
@@ -995,18 +997,18 @@ function handleOnSubmit(event, type, merge) {
                     loadList(tempTasksObj);
                     runTimeline();
                     // let tempBudget=JSON.parse(localStorage.getItem());
-                    /*  for (let i = 0; i < tempTasks.budget.length; i++) {
-                          let tempTitle = tempTasks.budget[i].itemId.substring(tempTasks.budget[i].itemId.lastIndexOf(":") + 1, tempTasks.budget[i].itemId.length);
+                    /*  for (let i=0; i < tempTasks.budget.length; i++) {
+                          let tempTitle=tempTasks.budget[i].itemId.substring(tempTasks.budget[i].itemId.lastIndexOf(":") + 1, tempTasks.budget[i].itemId.length);
                           if (localStorage.getItem(tempTitle) !== null) {
                               console.log("We have it: " + tempTitle)
-                              let merge = JSON.parse(localStorage.getItem(tempTitle));
-                              let iterableObj = [];
+                              let merge=JSON.parse(localStorage.getItem(tempTitle));
+                              let iterableObj=[];
                               if (merge.length === undefined) {
                                   iterableObj.push(merge);
-                                  merge = iterableObj;
+                                  merge=iterableObj;
                               }
                               merge.push(tempTasks.budget[i]);
-                              merge = JSON.stringify(merge);
+                              merge=JSON.stringify(merge);
                               localStorage.setItem(tempTitle, merge);
                           } else {
                               localStorage.setItem(tempTitle, tempTasks.budget[i]);
@@ -1029,7 +1031,7 @@ function handleOnSubmit(event, type, merge) {
                                 console.log("SAVE TO EXISTING tempTaskId: " + tempTaskId)
                                 let tempObj = JSON.parse(localStorage.getItem(tempTaskId));
                                 let iterableObj = [];
-                                // tempObj = [...tempObj, tempTasks.budget[i]];
+                                // tempObj=[...tempObj, tempTasks.budget[i]];
                                 if (tempObj.length === undefined) {
                                     iterableObj.push(tempObj);
                                     tempObj = iterableObj;
@@ -1049,7 +1051,7 @@ function handleOnSubmit(event, type, merge) {
                                     }
 
 
-                                    //  tempObj = [...tempObj, tempTasks.budget[i]];
+                                    //  tempObj=[...tempObj, tempTasks.budget[i]];
                                     console.log("we are trying to add to exising " + tempTaskId);
                                 }
                                 localStorage.setItem(tempTaskId, JSON.stringify(tempObj));
@@ -1134,13 +1136,13 @@ if (localStorage.getItem("taskList")) {
 
 /*
 if (localStorage.getItem("taskList")) {
-    for (let i = 0; i < localStorage.length; i++) {
-        for (let j = 0; j < tempTaskList.length; j++) {
-            const key = localStorage.key(i);
+    for (let i=0; i < localStorage.length; i++) {
+        for (let j=0; j < tempTaskList.length; j++) {
+            const key=localStorage.key(i);
  
             console.log("localStorage.key(i): " + localStorage.key(i))
             if (key.indexOf(":timeClock") !== -1) {
-                let exisitngHrs = JSON.parse(localStorage.getItem(localStorage.key(i)));
+                let exisitngHrs=JSON.parse(localStorage.getItem(localStorage.key(i)));
                 if (keyListArr.indexOf(key) === -1) {
                     savedHours.push({ [localStorage.key(i)]: exisitngHrs });
                     keyListArr.push(key);
@@ -1153,7 +1155,7 @@ if (localStorage.getItem("taskList")) {
  
     }
 }
-for (let i = 0; i < savedHours.length; i++) {
+for (let i=0; i < savedHours.length; i++) {
     localStorage.setItem(keyListArr[i], JSON.stringify(savedHours[i].keyListArr[i].keyListArr[0]));
 }*/
 
@@ -1211,13 +1213,13 @@ const runTimeline = () => {
     if (tempTaskList[0].task !== "example task") {
         options.series[0].data = [];
         document.querySelector("#chart").innerHTML = "";
-        /* for (let i = 0; i < tempTaskList.length.length; i++) {
+        /* for (let i=0; i < tempTaskList.length.length; i++) {
             if (tempTaskList[0].task !== "example task") {
                 removeExample.push(tempTaskList[i])
             }
  
         }
-        tempTaskList = removeExample;
+        tempTaskList=removeExample;
         console.log("tempTaskList[0].task " + tempTaskList[0].task + "-was weeded out");*/
 
     }
