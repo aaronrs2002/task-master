@@ -137,9 +137,7 @@ const buildList = (data, num) => {
         if (whatIsTheURL.toString().indexOf(":3000") !== -1) {
             appurl = "http://192.168.0.88:3000/";
         }
-        let shareHref = `${appurl}?details=${encodeURIComponent(details)}&taskDetails=${encodeURIComponent(taskList[i].taskDetails)}
-        &finished=${encodeURIComponent(taskList[i].finished)}&startDate=${encodeURIComponent(taskList[i].startDate)}& 
-        task=${encodeURIComponent(taskList[i].task)}&taskStatus=${encodeURIComponent(tempStatus)}&`;
+        let shareHref = `${appurl}?details=${encodeURIComponent(details)}&taskDetails=${encodeURIComponent(taskList[i].taskDetails)}&finished=${encodeURIComponent(taskList[i].finished)}&startDate=${encodeURIComponent(taskList[i].startDate)}&task=${encodeURIComponent(taskList[i].task)}&taskStatus=${encodeURIComponent(tempStatus)}&`;
 
         emailTicket = `${targetEmail}?subject=${encodeURIComponent("Adding Ticket: " + taskList[i].task)}&body=${encodeURIComponent(shareHref)} `;
 
