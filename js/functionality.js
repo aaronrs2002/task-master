@@ -141,7 +141,7 @@ const buildList = (data, num) => {
         &finished=${encodeURIComponent(taskList[i].finished)}&startDate=${encodeURIComponent(taskList[i].startDate)}& 
         task=${encodeURIComponent(taskList[i].task)}&taskStatus=${encodeURIComponent(tempStatus)}&`;
 
-        emailTicket = `${targetEmail}?subject=${encodeURIComponent("Adding Ticket: " + taskList[i].task)}& body=${encodeURIComponent(shareHref)} `;
+        emailTicket = `${targetEmail}?subject=${encodeURIComponent("Adding Ticket: " + taskList[i].task)}&body=${encodeURIComponent(shareHref)} `;
 
         let shareBt = `<a href="mailto:${emailTicket}" target="_blank" class="btn btn-info py-2" > <i class="far fa-share-square"></i> Share Ticket</a> `;
 
